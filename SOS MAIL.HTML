@@ -6,7 +6,6 @@
     <title>Shivam Online Services | Workspace</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        /* Smooth Entry Animation */
         .page-load-bounce {
             animation: surfaceUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
         }
@@ -15,7 +14,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Orbiting Animation */
         .otp-slot-container {
             position: relative;
             display: flex;
@@ -47,7 +45,6 @@
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
         }
 
-        /* Collapse to center */
         .otp-verifying .otp-slot {
             position: absolute;
             left: 50%;
@@ -57,7 +54,6 @@
             filter: blur(4px);
         }
 
-        /* Orbit Ring */
         .orbit-wrap {
             position: absolute;
             width: 54px;
@@ -123,23 +119,26 @@
                 <p id="subtitle" class="text-sm text-slate-400">Enter your registered email to log in</p>
             </div>
 
-            <div id="status-msg" class="hidden p-4 rounded-2xl text-sm font-medium border mb-6 transition-all duration-300"></div>
+            <div id="status-msg" class="hidden p-4 rounded-2xl text-sm font-medium border mb-6 transition-all duration-300 break-words"></div>
 
-            <form id="email-form" class="space-y-5">
+            <div id="email-section" class="space-y-5">
                 <div class="space-y-2">
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</label>
                     <input id="email" type="email" required placeholder="example@gmail.com"
                         class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-white placeholder-slate-600 font-medium transition-all focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 text-sm">
                 </div>
-                <button type="submit" id="btn-send"
+                <button type="button" id="btn-send" onclick="handleSendOtp()"
                     class="w-full py-3.5 px-4 text-sm font-bold rounded-2xl text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 transition-all active:scale-[0.98] shadow-xl shadow-indigo-600/20 cursor-pointer">
                     Get OTP Code
                 </button>
-            </form>
+            </div>
 
-            <form id="otp-form" class="space-y-5 hidden">
+            <div id="otp-section" class="space-y-5 hidden">
                 <div class="space-y-3">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 text-center">Enter 6-Digit OTP</label>
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Enter 6-Digit OTP</label>
+                        <span id="timer-display" class="text-xs font-mono font-bold text-amber-400">Expires in: 30s</span>
+                    </div>
                     
                     <div id="otp-slot-box" class="otp-slot-container" title="Click to type OTP">
                         <div class="otp-slot active" data-idx="0"></div>
@@ -161,17 +160,19 @@
                 </div>
 
                 <div class="flex justify-between items-center px-1">
-                    <button type="button" id="btn-back" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1">
+                    <button type="button" id="btn-back" onclick="resetToEmailView()" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1">
                         ← Change Email
                     </button>
-                    <span id="resend-info" class="text-xs text-slate-500">Check Spam/Inbox</span>
+                    <button type="button" id="btn-resend" onclick="handleSendOtp()" disabled class="text-xs font-semibold text-slate-500 transition-colors">
+                        Resend OTP
+                    </button>
                 </div>
 
-                <button type="submit" id="btn-verify"
+                <button type="button" id="btn-verify" onclick="handleVerifyOtp()"
                     class="w-full py-3.5 px-4 text-sm font-bold rounded-2xl text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition-all active:scale-[0.98] shadow-xl shadow-emerald-600/20 cursor-pointer">
                     Verify & Log In
                 </button>
-            </form>
+            </div>
         </div>
 
         <div id="dashboard-container" class="hidden w-full space-y-8 page-load-bounce">
@@ -181,7 +182,7 @@
                     <h1 class="text-3xl font-black text-white tracking-tight">Control Workspace</h1>
                     <p class="text-sm text-slate-400 mt-1">Shivam Online Services | System Control Center</p>
                 </div>
-                <button id="btn-logout" class="px-4 py-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer flex items-center gap-1.5">
+                <button id="btn-logout" onclick="handleLogout()" class="px-4 py-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer flex items-center gap-1.5">
                     🚪 Sign Out
                 </button>
             </header>
@@ -303,12 +304,16 @@
     <script>
         const SUPABASE_URL = 'https://vjbwmiwzqtapzwtykesv.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_2OjtLAVfO8qxrd-Wx7_Lvg_kk82G9Tm';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        let supabaseClient = null;
+        if (window.supabase) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
 
         const loginContainer = document.getElementById('login-container');
         const dashboardContainer = document.getElementById('dashboard-container');
-        const emailForm = document.getElementById('email-form');
-        const otpForm = document.getElementById('otp-form');
+        const emailSection = document.getElementById('email-section');
+        const otpSection = document.getElementById('otp-section');
         const emailInput = document.getElementById('email');
         const otpInput = document.getElementById('otp');
         const otpSlotBox = document.getElementById('otp-slot-box');
@@ -317,11 +322,224 @@
         const subtitle = document.getElementById('subtitle');
         const btnSend = document.getElementById('btn-send');
         const btnVerify = document.getElementById('btn-verify');
-        const btnBack = document.getElementById('btn-back');
-        const btnLogout = document.getElementById('btn-logout');
-
-        // Calculator Dom Target
+        const btnResend = document.getElementById('btn-resend');
+        const timerDisplay = document.getElementById('timer-display');
         const calcScreen = document.getElementById('calc-screen');
-        let dashboardActive = false;
 
-        functio
+        let dashboardActive = false;
+        let countdownInterval = null;
+        let timeLeft = 30;
+        let isOtpExpired = false;
+
+        function showAlert(type, text) {
+            statusMsg.innerText = text;
+            if (type === 'success') {
+                statusMsg.className = "p-4 rounded-2xl text-sm font-semibold border bg-emerald-500/10 text-emerald-400 border-emerald-500/20 mb-6";
+            } else {
+                statusMsg.className = "p-4 rounded-2xl text-sm font-semibold border bg-rose-500/10 text-rose-400 border-rose-500/20 mb-6";
+            }
+            statusMsg.classList.remove('hidden');
+        }
+
+        function startOtpTimer() {
+            clearInterval(countdownInterval);
+            timeLeft = 30;
+            isOtpExpired = false;
+            btnResend.disabled = true;
+            btnResend.className = "text-xs font-semibold text-slate-500 cursor-not-allowed";
+            timerDisplay.className = "text-xs font-mono font-bold text-amber-400";
+            timerDisplay.innerText = `Expires in: ${timeLeft}s`;
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    timerDisplay.innerText = `Expires in: ${timeLeft}s`;
+                } else {
+                    clearInterval(countdownInterval);
+                    isOtpExpired = true;
+                    timerDisplay.className = "text-xs font-mono font-bold text-rose-400";
+                    timerDisplay.innerText = "OTP Expired";
+                    btnResend.disabled = false;
+                    btnResend.className = "text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer underline";
+                    showAlert('error', 'OTP has expired (30s limit). Click Resend OTP to get a new code.');
+                }
+            }, 1000);
+        }
+
+        otpSlotBox.addEventListener('click', () => {
+            otpInput.focus();
+        });
+
+        otpInput.addEventListener('input', (e) => {
+            const val = e.target.value.replace(/\D/g, '');
+            e.target.value = val;
+
+            otpSlots.forEach((slot, index) => {
+                slot.innerText = val[index] || '';
+                if (index === val.length) {
+                    slot.classList.add('active');
+                } else {
+                    slot.classList.remove('active');
+                }
+            });
+
+            if (val.length === 6) {
+                otpSlotBox.classList.add('otp-verifying');
+                setTimeout(() => {
+                    handleVerifyOtp();
+                }, 350);
+            } else {
+                otpSlotBox.classList.remove('otp-verifying');
+            }
+        });
+
+        async function handleSendOtp() {
+            const email = emailInput.value.trim().toLowerCase();
+            if (!email || !email.includes('@')) {
+                showAlert('error', 'Please enter a valid email address.');
+                return;
+            }
+
+            if (!supabaseClient) {
+                showAlert('error', 'Supabase script failed to load. Please check your internet connection.');
+                return;
+            }
+
+            btnSend.disabled = true;
+            btnSend.innerText = 'Sending OTP...';
+            statusMsg.classList.add('hidden');
+
+            try {
+                const { error } = await supabaseClient.auth.signInWithOtp({
+                    email: email,
+                    options: {
+                        shouldCreateUser: true
+                    }
+                });
+
+                if (error) throw error;
+
+                showAlert('success', 'Verification code sent! Check your inbox.');
+                subtitle.innerText = 'Enter the 6-digit code sent to your inbox';
+                emailSection.classList.add('hidden');
+                otpSection.classList.remove('hidden');
+                
+                otpInput.value = '';
+                otpSlots.forEach(s => { s.innerText = ''; s.classList.remove('active'); });
+                otpSlots[0].classList.add('active');
+
+                startOtpTimer();
+                setTimeout(() => { otpInput.focus(); }, 150);
+
+            } catch (err) {
+                console.error("Auth Send Error:", err);
+                showAlert('error', err.message || 'Failed to send OTP code.');
+            } finally {
+                btnSend.disabled = false;
+                btnSend.innerText = 'Get OTP Code';
+            }
+        }
+
+        async function handleVerifyOtp() {
+            const email = emailInput.value.trim().toLowerCase();
+            const otp = otpInput.value.trim();
+
+            if (otp.length < 6) return;
+
+            if (isOtpExpired) {
+                otpSlotBox.classList.remove('otp-verifying');
+                showAlert('error', 'This OTP has expired. Click Resend OTP to get a new code.');
+                return;
+            }
+
+            btnVerify.disabled = true;
+            btnVerify.innerText = 'Verifying Code...';
+
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: otp,
+                    type: 'email'
+                });
+
+                if (error) throw error;
+
+                clearInterval(countdownInterval);
+                loginContainer.classList.add('hidden');
+                document.body.className = "min-h-screen bg-slate-950 p-6 md:p-12 font-sans antialiased text-slate-200 flex items-start justify-center";
+                dashboardContainer.classList.remove('hidden');
+                dashboardActive = true;
+
+            } catch (err) {
+                console.error("Auth Verify Error:", err);
+                otpSlotBox.classList.remove('otp-verifying');
+                showAlert('error', err.message || 'Invalid or expired OTP code!');
+            } finally {
+                btnVerify.disabled = false;
+                btnVerify.innerText = 'Verify & Log In';
+            }
+        }
+
+        function resetToEmailView() {
+            clearInterval(countdownInterval);
+            otpSection.classList.add('hidden');
+            emailSection.classList.remove('hidden');
+            otpSlotBox.classList.remove('otp-verifying');
+            otpInput.value = '';
+            otpSlots.forEach(s => { s.innerText = ''; s.classList.remove('active'); });
+            otpSlots[0].classList.add('active');
+            subtitle.innerText = 'Enter your registered email to log in';
+            statusMsg.classList.add('hidden');
+        }
+
+        async function handleLogout() {
+            if (supabaseClient) {
+                await supabaseClient.auth.signOut();
+            }
+            window.location.reload();
+        }
+
+        function pressCalc(val) {
+            if (calcScreen.value === '0' && val !== '.') {
+                calcScreen.value = val;
+            } else {
+                calcScreen.value += val;
+            }
+        }
+
+        function clearCalc() {
+            calcScreen.value = '0';
+        }
+
+        function backspaceCalc() {
+            if (calcScreen.value.length > 1) {
+                calcScreen.value = calcScreen.value.slice(0, -1);
+            } else {
+                calcScreen.value = '0';
+            }
+        }
+
+        function calculateResult() {
+            try {
+                calcScreen.value = Function(`'use strict'; return (${calcScreen.value.replace(/×/g, '*').replace(/÷/g, '/')})`)() || '0';
+            } catch (e) {
+                calcScreen.value = 'Error';
+                setTimeout(() => { calcScreen.value = '0'; }, 1200);
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (!dashboardActive) return;
+            if ((e.key >= '0' && e.key <= '9') || ['+', '-', '*', '/', '.'].includes(e.key)) {
+                pressCalc(e.key);
+            } else if (e.key === 'Enter') {
+                calculateResult();
+            } else if (e.key === 'Backspace') {
+                backspaceCalc();
+            } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
+                clearCalc();
+            }
+        });
+    </script>
+</body>
+</html>
