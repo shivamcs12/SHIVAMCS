@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <title>SOS - Super Admin Authority Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.min.css"/>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Rajdhani', sans-serif; background-color: #f8fafc; }
@@ -72,14 +73,10 @@
                     </div>
                     <input type="number" id="pendingAmt" readonly class="w-full p-4 border rounded-2xl bg-red-50 text-red-600 font-black text-2xl text-center">
                     
-                    <select id="payMode" onchange="toggleUtrField()" class="w-full p-4 border rounded-2xl bg-slate-100 font-bold uppercase text-sm">
+                    <select id="payMode" class="w-full p-4 border rounded-2xl bg-slate-100 font-bold uppercase text-sm">
                         <option value="Cash Payment">Cash Payment</option>
-                        <option value="Online / UPI">Online / UPI</option>
+                        <option value="Online / UPI">Online / UPI (Razorpay)</option>
                     </select>
-
-                    <div id="utrContainer" class="hidden animate__animated animate__fadeIn">
-                        <input type="text" id="utrNo" placeholder="UTR NO. / REF NO. *" class="w-full p-4 border-2 border-amber-500 rounded-2xl bg-amber-50 font-bold uppercase outline-none text-slate-800">
-                    </div>
 
                     <button id="saveBtn" onclick="saveAndPreview()" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-bold uppercase shadow-lg hover:bg-indigo-700 transition">Save & Preview</button>
                 </div>
@@ -124,9 +121,10 @@
 
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDht3miZBNRVCCTVn0_GI5t4DS2VH_Lym3UcYHfLFjJjMI3k04kwL9nc76HhV9A8a8/exec";
+        const RAZORPAY_KEY_ID = "rzp_live_TaaDD2x3TfjSox";
         
         let users = {
-            "admin": {name: "Shivam Bairwa)", role: "admin"},
+            "admin": {name: "Shivam Bairwa", role: "admin"},
             "sos01": {name: "Staff-01", role: "staff"},
             "sos02": {name: "Staff-02", role: "staff"},
             "sos03": {name: "Staff-03", role: "staff"},
@@ -156,17 +154,6 @@
         function switchOperator(id) {
             activeUser = users[id];
             document.getElementById('displayUser').innerText = activeUser.name;
-        }
-
-        function toggleUtrField() {
-            const payMode = document.getElementById('payMode').value;
-            const utrContainer = document.getElementById('utrContainer');
-            if(payMode === "Online / UPI") {
-                utrContainer.classList.remove('hidden');
-            } else {
-                utrContainer.classList.add('hidden');
-                document.getElementById('utrNo').value = ""; // Clear input if switched back
-            }
         }
 
         async function fetchSheetData() {
@@ -235,42 +222,71 @@
             </div>`;
         }
 
-        async function saveAndPreview() {
+        async function processAndSave(data) {
             const btn = document.getElementById('saveBtn');
-            const mode = document.getElementById('payMode').value;
-            const utrNo = document.getElementById('utrNo').value.trim();
+            const now = new Date(); 
+            const currD = now.toLocaleDateString('en-GB'); 
+            const currT = now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:true});
+            
+            const content = getReceiptHTML({...data, date: currD, time: currT}, "Customer") + '<div class="cut-line"></div>' + getReceiptHTML({...data, date: currD, time: currT}, "Office");
+            document.getElementById('dualContainer').innerHTML = content;
+            document.getElementById('dashboard').classList.add('hidden'); 
+            document.getElementById('receiptSection').classList.remove('hidden');
+            
+            btn.innerText = "SAVING..."; 
+            btn.disabled = true;
+            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }); 
+            btn.innerText = "Save & Preview"; 
+            btn.disabled = false;
+        }
 
-            const data = { 
+        function saveAndPreview() {
+            const mode = document.getElementById('payMode').value;
+            const paid = parseFloat(document.getElementById('paidAmt').value) || 0;
+
+            const baseData = { 
                 id: "SOS-" + Math.floor(1000 + Math.random() * 9000), 
                 name: document.getElementById('custName').value.toUpperCase(), 
                 mobile: document.getElementById('custMobile').value, 
                 service: document.getElementById('serviceName').value.toUpperCase(), 
                 total: document.getElementById('totalAmt').value || 0, 
-                paid: document.getElementById('paidAmt').value || 0, 
+                paid: paid, 
                 pending: document.getElementById('pendingAmt').value || 0, 
                 mode: mode, 
                 operator: activeUser.name 
             };
 
-            if(!data.name || !data.total) return alert("Pehle details bharein!");
-            
-            // Validation Check for Online Mode UTR
-            if(mode === "Online / UPI" && !utrNo) {
-                return alert("कृपया UTR नंबर या Reference नंबर दर्ज करें! इसके बिना रसीद नहीं काटी जा सकती।");
+            if(!baseData.name || !baseData.total) {
+                return alert("Pehle details bharein!");
             }
 
-            // If UTR exists, append to mode or manage as required
-            if(utrNo) {
-                data.mode = `${mode} (${utrNo})`;
-            }
+            if(mode.includes("Online")) {
+                if(paid <= 0) {
+                    return alert("Online payment ke liye 'PAID' amount 0 se jyada hona chahiye!");
+                }
 
-            const now = new Date(); const currD = now.toLocaleDateString('en-GB'); const currT = now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:true});
-            const content = getReceiptHTML({...data, date: currD, time: currT}, "Customer") + '<div class="cut-line"></div>' + getReceiptHTML({...data, date: currD, time: currT}, "Office");
-            document.getElementById('dualContainer').innerHTML = content;
-            document.getElementById('dashboard').classList.add('hidden'); document.getElementById('receiptSection').classList.remove('hidden');
-            btn.innerText = "SAVING..."; btn.disabled = true;
-            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }); 
-            btn.innerText = "Save & Preview"; btn.disabled = false;
+                const options = {
+                    key: RAZORPAY_KEY_ID,
+                    amount: paid * 100, // paise me convert
+                    currency: "INR",
+                    name: "SHIVAM ONLINE SERVICES",
+                    description: baseData.service,
+                    prefill: {
+                        name: baseData.name,
+                        contact: baseData.mobile
+                    },
+                    theme: { color: "#4f46e5" },
+                    handler: function (response) {
+                        baseData.mode = `Razorpay (${response.razorpay_payment_id})`;
+                        processAndSave(baseData);
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } else {
+                processAndSave(baseData);
+            }
         }
     </script>
 </body>
