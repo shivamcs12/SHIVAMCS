@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyanka Bairwa — Private Savings & Deposit Ledger | Shivam Online Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Enterprise Card Elevation */
+        .fintech-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+            transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), border-color 0.2s ease;
+        }
+
+        .fintech-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -3px rgba(15, 23, 42, 0.03);
+            border-color: #CBD5E1;
+        }
+
+        /* Tactile Button Micro-interactions */
+        .btn-tactile {
+            transition: transform 0.15s var(--ease-out-expo), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-tactile:hover {
+            transform: translateY(-1px);
+        }
+        .btn-tactile:active {
+            transform: scale(0.98);
+        }
+
+        /* Staggered Entrance Animations */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-enter {
+            animation: fadeSlideUp 0.55s var(--ease-out-expo) both;
+        }
+
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.12s; }
+        .delay-3 { animation-delay: 0.18s; }
+        .delay-4 { animation-delay: 0.24s; }
+
+        /* 2-Step Login Slide Transitions */
+        @keyframes stepSlideForward {
+            0% {
+                opacity: 0;
+                transform: translateX(26px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes stepSlideBackward {
+            0% {
+                opacity: 0;
+                transform: translateX(-26px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-enter-next {
+            animation: stepSlideForward 0.38s var(--ease-out-expo) forwards;
+        }
+
+        .step-enter-back {
+            animation: stepSlideBackward 0.38s var(--ease-out-expo) forwards;
+        }
+
+        /* Login Error Shake */
+        @keyframes shakeHorizontal {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeHorizontal 0.4s ease-in-out;
+        }
+
+        /* Progress Bar Shimmer */
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmerSweep 2.6s infinite ease-in-out;
+        }
+
+        /* Table Row Stagger & Hover */
+        @keyframes rowReveal {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .ledger-row {
+            animation: rowReveal 0.35s var(--ease-out-expo) forwards;
+            transition: background-color 0.18s ease;
+        }
+        .ledger-row:hover {
+            background-color: #F8FAFC;
+        }
+        .ledger-row .row-actions {
+            opacity: 0.85;
+            transition: opacity 0.2s ease, transform 0.2s var(--ease-out-expo);
+        }
+        .ledger-row:hover .row-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Modal Backdrop & Spring Panel */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(0px);
+            transition: opacity 0.25s ease, backdrop-filter 0.25s ease;
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+            backdrop-filter: blur(4px);
+        }
+        .modal-panel {
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+            transition: opacity 0.28s var(--ease-out-expo), transform 0.32s var(--ease-spring);
+        }
+        .modal-backdrop.is-open .modal-panel {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Toast Slide from Top-Right */
+        .toast-container {
+            transform: translateX(120%);
+            opacity: 0;
+            transition: transform 0.35s var(--ease-spring), opacity 0.25s ease;
+        }
+        .toast-container.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Screen Crossfade */
+        .screen-view {
+            transition: opacity 0.38s var(--ease-out-expo), transform 0.38s var(--ease-out-expo);
+        }
+        .screen-exit {
+            opacity: 0 !important;
+            transform: scale(0.985) translateY(-8px) !important;
+            pointer-events: none;
+        }
+
+        /* Sliding Pill Segmented Control */
+        .segmented-track {
+            position: relative;
+        }
+        .segmented-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            background: #FFFFFF;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+            transition: transform 0.32s var(--ease-spring);
+            z-index: 0;
+        }
+        .segmented-track[data-active="withdraw"] .segmented-pill {
+            transform: translateX(100%);
+        }
+
+        /* Newly Posted Ledger Row Highlight Flash */
+        @keyframes newRowFlash {
+            0% {
+                background-color: #DBEAFE;
+                transform: translateX(-8px);
+            }
+            40% {
+                background-color: #EFF6FF;
+                transform: translateX(0);
+            }
+            100% {
+                background-color: transparent;
+            }
+        }
+        .ledger-row-new {
+            animation: newRowFlash 1.8s var(--ease-out-expo) forwards;
+        }
+
+        /* KPI Card Pulse Glow on Balance Update */
+        @keyframes balancePulseCredit {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); border-color: #6EE7B7; }
+            100% { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); border-color: #E2E8F0; }
+        }
+        @keyframes balancePulseDebit {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); border-color: #FCA5A5; }
+            100% { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); border-color: #E2E8F0; }
+        }
+        .kpi-pulse-credit {
+            animation: balancePulseCredit 1.2s var(--ease-out-expo);
+        }
+        .kpi-pulse-debit {
+            animation: balancePulseDebit 1.2s var(--ease-out-expo);
+        }
+
+        /* Subtle Ambient Grid on Login */
+        .login-grid-bg {
+            background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+            background-size: 22px 22px;
+        }
+
+        /* 5-Second Entry Processing Loader Animation */
+        @keyframes loaderBar5Sec {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .animate-loader-5s {
+            animation: loaderBar5Sec 5s linear forwards;
+        }
+
+        /* Formal A4 Print Styles */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .fintech-card {
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                transform: none !important;
+            }
+            #app-shell {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            table {
+                font-size: 11px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-900 selection:text-white">
+
+    <!-- ==================== 1. TWO-STEP BANKING LOGIN PORTAL ==================== -->
+    <div id="login-screen" class="screen-view min-h-screen flex flex-col justify-center items-center px-4 py-10 bg-slate-50 login-grid-bg">
+        <div id="login-card" class="w-full max-w-[430px] fintech-card rounded-2xl overflow-hidden animate-enter">
+            <!-- Institutional Header -->
+            <div class="bg-slate-900 px-7 py-6 text-white relative overflow-hidden">
+                <div class="flex items-center justify-between relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-[10px] font-semibold uppercase tracking-widest text-blue-300 mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            2-Step Verified Access
+                        </div>
+                        <h1 class="text-xl font-bold tracking-tight">Private Savings Portal</h1>
+                        <p class="text-xs text-slate-400 mt-0.5">Shivam Online Services • Wealth & Deposit Desk</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-900 border border-white/10 flex items-center justify-center text-white shadow-inner">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Holder Strip + Step Indicator -->
+            <div class="px-7 py-3.5 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center">
+                        PB
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-medium text-slate-500 leading-none">Account Holder</p>
+                        <p class="text-sm font-bold text-slate-900 mt-1">Priyanka Bairwa</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+                    <span id="step-dot-1" class="w-2 h-2 rounded-full bg-blue-800 transition-all duration-300"></span>
+                    <span id="step-dot-2" class="w-2 h-2 rounded-full bg-slate-300 transition-all duration-300"></span>
+                    <span id="step-counter-label" class="text-[10px] font-mono-num font-bold text-slate-700 ml-1">Step 1/2</span>
+                </div>
+            </div>
+
+            <!-- Login Steps Container -->
+            <div class="p-7 overflow-hidden">
+
+                <!-- STEP 1: USER NAME VERIFICATION -->
+                <div id="login-step-1" class="space-y-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Sign in to Passbook</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Step 1: Enter your authorized User Name to continue</p>
+                    </div>
+
+                    <form onsubmit="handleVerifyUsername(event)" class="space-y-4">
+                        <div>
+                            <label for="login-userid" class="block text-xs font-semibold text-slate-700 mb-1.5">User Name / ID</label>
+                            <div class="relative">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <input type="text" id="login-userid" required autocomplete="username" placeholder="Enter User Name (e.g. priyanka)"
+                                    oninput="document.getElementById('step1-error').classList.add('hidden')"
+                                    class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 text-slate-900 transition">
+                            </div>
+                        </div>
+
+                        <div id="step1-error" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                <span id="step1-error-text">User Name sahi nahi hai.</span>
+                            </div>
+                            <button type="button" onclick="resetCredentialsToDefault()" class="underline font-bold text-red-800 hover:text-red-950 shrink-0">Reset</button>
+                        </div>
+
+                        <button type="submit" class="btn-tactile w-full py-2.5 px-4 bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2">
+                            <span>Verify & Next</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- STEP 2: PASSWORD VERIFICATION (Revealed only after valid User Name) -->
+                <div id="login-step-2" class="hidden space-y-4">
+                    <!-- Verified User Pill with Back Option -->
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <div class="truncate">
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-blue-800 leading-none">Verified User</p>
+                                <p id="verified-username-badge" class="text-xs font-mono-num font-bold text-slate-900 mt-0.5 truncate">priyanka</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="goBackToStep1()" class="btn-tactile text-xs font-semibold text-blue-800 hover:text-blue-950 bg-white px-2.5 py-1 rounded-lg border border-blue-200 shrink-0">
+                            Change User
+                        </button>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Enter Security Password</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Step 2: Enter password to unlock Priyanka Bairwa's ledger</p>
+                    </div>
+
+                    <form onsubmit="handleVerifyPassword(event)" class="space-y-4">
+                        <div>
+                            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                            <div class="relative">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter Password"
+                                    oninput="document.getElementById('step2-error').classList.add('hidden')"
+                                    class="w-full pl-10 pr-12 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 text-slate-900 transition">
+                                <button type="button" id="login-eye-btn" onclick="toggleLoginPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="step2-error" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                <span id="step2-error-text">Galat Password. Dobara try karein.</span>
+                            </div>
+                            <button type="button" onclick="resetCredentialsToDefault()" class="underline font-bold text-red-800 hover:text-red-950 shrink-0">Reset</button>
+                        </div>
+
+                        <button type="submit" class="btn-tactile w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2">
+                            <span>Unlock & Login</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-6 animate-enter delay-2">Authorized Deposit Ledger • Shivam Online Services</p>
+    </div>
+
+    <!-- ==================== 2. MAIN ENTERPRISE FINTECH DASHBOARD ==================== -->
+    <div id="main-app" class="screen-view hidden flex-1 flex flex-col">
+        
+        <!-- Sticky Institutional Header -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <!-- Left Account Identity -->
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 to-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-wider shadow-sm shrink-0">
+                        PB
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate tracking-tight">Priyanka Bairwa</h1>
+                            <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                                PB-2026-0841
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Active
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate">Custodian: <span class="font-medium text-slate-700">Shivam Online Services</span></p>
+                    </div>
+                </div>
+
+                <!-- Right Global Toolbar -->
+                <div class="flex items-center gap-2 no-print shrink-0">
+                    <button onclick="openRecordModal('deposit')" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-xl shadow-sm">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Record Entry</span>
+                    </button>
+                    <button type="button" id="navbar-stop-ring-btn" onclick="stopActiveTone(true)" class="hidden btn-tactile inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-xl animate-pulse" title="Stop Playing Ringtone">
+                        <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
+                        <span class="hidden sm:inline">Stop Ring</span>
+                    </button>
+                    <button type="button" id="navbar-sound-btn" onclick="toggleQuickSound()" class="btn-tactile inline-flex items-center justify-center p-2 text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl" title="Toggle Entry Confirmation Tone">
+                        <i data-lucide="volume-2" id="navbar-sound-icon" class="w-4 h-4 text-blue-800"></i>
+                    </button>
+                    <button onclick="exportCSV()" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl" title="Export CSV">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-500"></i>
+                        <span class="hidden lg:inline">CSV</span>
+                    </button>
+                    <button onclick="window.print()" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl" title="Print Statement">
+                        <i data-lucide="printer" class="w-4 h-4 text-slate-500"></i>
+                        <span class="hidden lg:inline">Statement</span>
+                    </button>
+                    <button onclick="openSettingsModal()" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl" title="Security, Audio & Backup">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-500"></i>
+                        <span class="hidden sm:inline">Settings</span>
+                    </button>
+                    <button onclick="handleLogout()" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-red-700 bg-red-50/80 hover:bg-red-100 border border-red-200/80 rounded-xl" title="Sign Out">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Print-Only Formal Statement Header -->
+        <div class="hidden print-only max-w-7xl w-full mx-auto px-6 pt-6 pb-4 border-b-2 border-slate-900">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h2 class="text-xl font-bold uppercase tracking-tight">Shivam Online Services</h2>
+                    <p class="text-xs text-slate-600">Certified Savings & Deposit Account Statement</p>
+                </div>
+                <div class="text-right text-xs">
+                    <p><strong>Account Holder:</strong> Priyanka Bairwa</p>
+                    <p><strong>Account Number:</strong> PB-2026-0841</p>
+                    <p><strong>Generated On:</strong> <span id="print-date-stamp"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Container -->
+        <main id="app-shell" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+
+            <!-- 1. KPI Summary Strip (3 Cards with Live Count-Up) -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Net Available Balance -->
+                <div id="kpi-card-balance" class="fintech-card fintech-card-hover rounded-2xl p-5 animate-enter delay-1 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Net Available Balance</span>
+                        <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-800 border border-blue-100 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <p id="kpi-balance" class="text-2xl sm:text-3xl font-bold text-slate-900 font-mono-num tracking-tight">₹0.00</p>
+                    </div>
+                    <p id="kpi-last-tx" class="text-xs text-slate-500 mt-2.5 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        <span>Principal balance held in custody</span>
+                    </p>
+                </div>
+
+                <!-- Total Deposits (Credit) -->
+                <div class="fintech-card fintech-card-hover rounded-2xl p-5 animate-enter delay-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Deposits (Credit)</span>
+                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center">
+                            <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <p id="kpi-deposited" class="text-2xl sm:text-3xl font-bold text-emerald-700 font-mono-num tracking-tight">₹0.00</p>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2.5">Cumulative Jama Entries: <strong id="kpi-dep-count" class="font-mono-num text-slate-800">0</strong></p>
+                </div>
+
+                <!-- Total Withdrawals (Debit) -->
+                <div class="fintech-card fintech-card-hover rounded-2xl p-5 animate-enter delay-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Withdrawals (Debit)</span>
+                        <span class="w-8 h-8 rounded-xl bg-red-50 text-red-700 border border-red-100 flex items-center justify-center">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <p id="kpi-withdrawn" class="text-2xl sm:text-3xl font-bold text-red-700 font-mono-num tracking-tight">₹0.00</p>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2.5">Cumulative Nikasi Entries: <strong id="kpi-wit-count" class="font-mono-num text-slate-800">0</strong></p>
+                </div>
+            </section>
+
+            <!-- 2. Savings Target Progress Card -->
+            <section class="fintech-card rounded-2xl p-5 animate-enter delay-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Savings Target Milestone:</span>
+                        <div id="goal-view-mode" class="flex items-center gap-2">
+                            <span id="goal-target-label" class="text-sm font-bold text-slate-900 font-mono-num">₹50,000</span>
+                            <button type="button" onclick="toggleInlineGoalEdit(true)" class="no-print text-xs font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-blue-50 transition">
+                                <i data-lucide="pencil" class="w-3 h-3"></i> Edit Target
+                            </button>
+                        </div>
+                        <div id="goal-edit-mode" class="hidden items-center gap-1.5 no-print">
+                            <input type="number" id="goal-inline-input" min="100" step="500" class="w-32 px-2.5 py-1 text-xs font-bold font-mono-num border border-slate-300 rounded-lg focus:outline-none focus:border-blue-700">
+                            <button type="button" onclick="saveInlineGoal()" class="btn-tactile px-2.5 py-1 bg-blue-900 text-white text-xs font-semibold rounded-lg">Save</button>
+                            <button type="button" onclick="toggleInlineGoalEdit(false)" class="px-2 py-1 text-xs text-slate-500 hover:text-slate-800">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs tabular-nums">
+                        <span class="text-slate-500">Remaining: <strong id="goal-remaining-text" class="font-mono-num text-slate-900">₹50,000</strong></span>
+                        <span id="goal-pct-badge" class="font-mono-num font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/80">0.0%</span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                    <div id="goal-bar-fill" class="h-full bg-gradient-to-r from-blue-800 to-blue-600 rounded-full relative overflow-hidden progress-shimmer" style="width: 0%; transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+                </div>
+            </section>
+
+            <!-- 3. Two-Column Workspace: Quick Entry Panel + Chronological Ledger -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left Quick Entry Panel (4 cols) -->
+                <div class="lg:col-span-4 fintech-card rounded-2xl p-5 no-print lg:sticky lg:top-20 animate-enter delay-4">
+                    <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Quick Ledger Entry</h2>
+                            <p class="text-xs text-slate-500">Post a deposit or withdrawal</p>
+                        </div>
+                        <span id="next-ref-badge" class="text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                            TXN-1004
+                        </span>
+                    </div>
+
+                    <form id="ledger-form" onsubmit="handleRecordTransaction(event, 'inline')" class="space-y-4">
+                        <!-- Segmented Control -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Entry Classification</label>
+                            <div id="inline-segmented-track" data-active="deposit" class="segmented-track grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
+                                <div class="segmented-pill"></div>
+                                <button type="button" id="tab-deposit" onclick="switchTxType('deposit')"
+                                    class="relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-emerald-700">
+                                    Deposit (+₹)
+                                </button>
+                                <button type="button" id="tab-withdraw" onclick="switchTxType('withdraw')"
+                                    class="relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900">
+                                    Withdraw (-₹)
+                                </button>
+                            </div>
+                            <input type="hidden" id="tx-type" value="deposit">
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div>
+                            <label for="tx-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Amount (INR) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+                                <input type="number" id="tx-amount" step="0.01" min="1" required placeholder="0.00"
+                                    class="w-full pl-8 pr-3.5 py-2.5 text-base font-bold font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 text-slate-900 transition">
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5 mt-2">
+                                <button type="button" onclick="incrementAmount('tx-amount', 500)" class="btn-tactile py-1.5 text-[11px] font-mono-num font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg">+500</button>
+                                <button type="button" onclick="incrementAmount('tx-amount', 1000)" class="btn-tactile py-1.5 text-[11px] font-mono-num font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg">+1,000</button>
+                                <button type="button" onclick="incrementAmount('tx-amount', 2000)" class="btn-tactile py-1.5 text-[11px] font-mono-num font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg">+2,000</button>
+                                <button type="button" onclick="incrementAmount('tx-amount', 5000)" class="btn-tactile py-1.5 text-[11px] font-mono-num font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg">+5,000</button>
+                            </div>
+                        </div>
+
+                        <!-- Date -->
+                        <div>
+                            <label for="tx-datetime" class="block text-xs font-semibold text-slate-700 mb-1.5">Transaction Date *</label>
+                            <input type="date" id="tx-datetime" required
+                                class="w-full px-3 py-2 text-xs sm:text-sm font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                        </div>
+
+                        <!-- Payment Mode -->
+                        <div>
+                            <label for="tx-mode" class="block text-xs font-semibold text-slate-700 mb-1.5">Payment Mode</label>
+                            <select id="tx-mode"
+                                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                                <option value="Bank Transfer">Bank Transfer (IMPS / NEFT)</option>
+                                <option value="Cheque">Cheque</option>
+                            </select>
+                        </div>
+
+                        <!-- Reference / Note -->
+                        <div>
+                            <label for="tx-remarks" class="block text-xs font-semibold text-slate-700 mb-1.5">Reference / Note</label>
+                            <input type="text" id="tx-remarks" placeholder="e.g. Monthly saving deposit"
+                                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                        </div>
+
+                        <p id="form-error-msg" class="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 hidden"></p>
+
+                        <button type="submit" id="tx-submit-btn"
+                            class="btn-tactile w-full py-2.5 px-4 bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span id="tx-submit-label">Post Deposit Entry</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Ledger Table Panel (8 cols) -->
+                <div class="lg:col-span-8 fintech-card rounded-2xl overflow-hidden animate-enter delay-4">
+                    <!-- Table Toolbar -->
+                    <div class="p-5 border-b border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Verified Account Ledger</h2>
+                                <p class="text-xs text-slate-500">Real-time chronological statement with running balance</p>
+                            </div>
+                            <span class="text-xs font-mono-num font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg self-start sm:self-auto" id="ledger-showing-count">0 entries</span>
+                        </div>
+
+                        <!-- Search, Filter & Sort Controls -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mt-4 no-print">
+                            <div class="sm:col-span-5 relative">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="filter-search" oninput="renderLedger(false)" placeholder="Search TXN ID, note, mode..."
+                                    class="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-blue-700 transition">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <select id="filter-type" onchange="renderLedger(false)"
+                                    class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-blue-700 transition">
+                                    <option value="all">All Entries (Cr & Dr)</option>
+                                    <option value="deposit">Deposits Only (Credit +)</option>
+                                    <option value="withdraw">Withdrawals Only (Debit -)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="button" id="sort-order-btn" onclick="toggleDateSort()"
+                                    class="btn-tactile w-full px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-center gap-1.5">
+                                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                                    <span id="sort-order-label">Newest First</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ledger Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-4">TXN ID & Date</th>
+                                    <th class="py-3 px-4">Particulars & Mode</th>
+                                    <th class="py-3 px-4 text-right">Amount</th>
+                                    <th class="py-3 px-4 text-right">Running Balance</th>
+                                    <th class="py-3 px-4 text-center no-print">Receipt / Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="ledger-empty" class="hidden py-14 px-4 text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800">No ledger entries match your view</p>
+                        <p class="text-xs text-slate-500 mt-1">Reset filters or record a new deposit transaction.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Clean Institutional Footer -->
+        <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto no-print">
+            Account Holder: <span class="font-semibold text-slate-700">Priyanka Bairwa</span> (<span class="font-mono-num">PB-2026-0841</span>) &nbsp;•&nbsp; Managed by <span class="font-semibold text-slate-700">Shivam Online Services</span>
+        </footer>
+    </div>
+
+    <!-- ==================== 3. RECORD TRANSACTION MODAL ==================== -->
+    <div id="record-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4 no-print" onclick="backdropClose(event, 'record-modal')">
+        <div class="modal-panel bg-white border border-slate-200 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">New Ledger Voucher</p>
+                    <h3 class="text-sm font-bold mt-0.5">Record Savings Transaction</h3>
+                </div>
+                <button onclick="closeModal('record-modal')" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleRecordTransaction(event, 'modal')" class="p-6 space-y-4">
+                <div id="modal-segmented-track" data-active="deposit" class="segmented-track grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
+                    <div class="segmented-pill"></div>
+                    <button type="button" id="modal-tab-deposit" onclick="switchModalTxType('deposit')"
+                        class="relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-emerald-700">
+                        Deposit (Credit +)
+                    </button>
+                    <button type="button" id="modal-tab-withdraw" onclick="switchModalTxType('withdraw')"
+                        class="relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900">
+                        Withdrawal (Debit -)
+                    </button>
+                </div>
+                <input type="hidden" id="modal-tx-type" value="deposit">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Amount (₹) *</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+                        <input type="number" id="modal-tx-amount" step="0.01" min="1" required placeholder="0.00"
+                            class="w-full pl-8 pr-3.5 py-2.5 text-base font-bold font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Date *</label>
+                        <input type="date" id="modal-tx-datetime" required
+                            class="w-full px-3 py-2 text-xs font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Payment Mode</label>
+                        <select id="modal-tx-mode"
+                            class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Reference / Note</label>
+                    <input type="text" id="modal-tx-remarks" placeholder="Enter deposit or withdrawal description"
+                        class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                </div>
+
+                <p id="modal-form-error" class="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 hidden"></p>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('record-modal')" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">
+                        Cancel
+                    </button>
+                    <button type="submit" id="modal-submit-btn" class="btn-tactile px-5 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-xl shadow-sm">
+                        Confirm & Post Entry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 4. OFFICIAL BANK RECEIPT MODAL ==================== -->
+    <div id="receipt-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4 no-print" onclick="backdropClose(event, 'receipt-modal')">
+        <div class="modal-panel bg-white border border-slate-200 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Shivam Online Services</p>
+                    <h3 class="text-sm font-bold mt-0.5">Official Transaction Voucher</h3>
+                </div>
+                <button onclick="closeModal('receipt-modal')" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Printable Voucher Body -->
+            <div id="receipt-slip-content" class="p-6 space-y-4 text-xs relative">
+                <div class="flex justify-between items-start pb-4 border-b border-dashed border-slate-300">
+                    <div>
+                        <p class="text-[11px] text-slate-500">Account Holder</p>
+                        <p class="text-base font-bold text-slate-900">Priyanka Bairwa</p>
+                        <p class="font-mono-num text-[11px] text-slate-600 mt-0.5">A/C No: PB-2026-0841</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="rcpt-badge" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            DEPOSIT (CR)
+                        </span>
+                        <p id="rcpt-ref" class="font-mono-num font-bold text-slate-800 mt-1.5 text-xs">TXN-1001</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Transaction Date</span>
+                        <span id="rcpt-date" class="font-mono-num font-semibold text-slate-900">--</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Payment Mode</span>
+                        <span id="rcpt-mode" class="font-semibold text-slate-900">--</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-500 shrink-0">Reference / Note</span>
+                        <span id="rcpt-remarks" class="font-medium text-slate-800 text-right">--</span>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600 font-medium">Transaction Amount</span>
+                        <span id="rcpt-amount" class="text-lg font-bold font-mono-num text-emerald-700">+₹0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                        <span class="text-slate-600 font-semibold">Updated Available Balance</span>
+                        <span id="rcpt-balance" class="text-sm font-bold font-mono-num text-slate-900">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap gap-2">
+                <a id="rcpt-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="btn-tactile flex-1 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>Send via WhatsApp</span>
+                </a>
+                <button type="button" onclick="copyReceiptText()"
+                    class="btn-tactile py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold rounded-xl">
+                    Copy
+                </button>
+                <button type="button" onclick="printSingleReceipt()"
+                    class="btn-tactile py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold rounded-xl">
+                    Print
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. SECURITY, AUDIO & DATA BACKUP MODAL ==================== -->
+    <div id="settings-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4 no-print" onclick="backdropClose(event, 'settings-modal')">
+        <div class="modal-panel bg-white border border-slate-200 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Portal Settings & Preferences</h3>
+                    <p class="text-xs text-slate-500">Manage entry tones, credentials & ledger backups</p>
+                </div>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-slate-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 overflow-y-auto text-xs">
+                <!-- Transaction Tone & Audio Settings -->
+                <div class="space-y-3 pb-5 border-b border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-blue-800"></i>
+                            <span>Entry Tone Settings</span>
+                        </h4>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="settings-sound-enabled" onchange="handleSoundToggleChange()" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-900 relative"></div>
+                            <span id="settings-sound-status-label" class="font-semibold text-slate-700">On</span>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Active Entry Tone</label>
+                        <div class="flex gap-2">
+                            <select id="settings-tone-preset" onchange="handleTonePresetChange()"
+                                class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900 font-medium">
+                                <option value="custom">Custom Ringtone (radhe.mp3)</option>
+                                <option value="fintech">Fintech Chime</option>
+                                <option value="coin">Cash Register</option>
+                                <option value="bell">Banking Bell</option>
+                            </select>
+                            <button type="button" onclick="testSelectedTone()"
+                                class="btn-tactile px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-semibold rounded-xl inline-flex items-center gap-1 shrink-0">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                <span>Test</span>
+                            </button>
+                            <button type="button" onclick="stopActiveTone(true)"
+                                class="btn-tactile px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold rounded-xl inline-flex items-center gap-1 shrink-0" title="Stop Ringtone">
+                                <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Stop Duration Option -->
+                    <div>
+                        <label for="settings-tone-duration" class="block font-semibold text-slate-700 mb-1">Auto-Stop Duration</label>
+                        <select id="settings-tone-duration" onchange="handleToneDurationChange()"
+                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900 font-medium">
+                            <option value="2">2 Seconds</option>
+                            <option value="3">3 Seconds</option>
+                            <option value="5">5 Seconds</option>
+                            <option value="10">10 Seconds</option>
+                            <option value="0">Full Audio</option>
+                        </select>
+                    </div>
+
+                    <!-- Custom Audio Upload -->
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-800">Custom Audio File</span>
+                            <span id="custom-tone-badge" class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">radhe.mp3</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="btn-tactile flex-1 py-2 px-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i data-lucide="music" class="w-3.5 h-3.5 text-blue-800"></i>
+                                <span>Select Audio File</span>
+                                <input type="file" id="custom-tone-file-input" accept="audio/*" onchange="handleCustomToneUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" id="clear-custom-tone-btn" onclick="clearCustomTone()" class="hidden btn-tactile py-2 px-2.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold rounded-xl" title="Remove Uploaded Tone">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update User ID & Password -->
+                <form onsubmit="handleUpdateCredentials(event)" class="space-y-3 pb-5 border-b border-slate-200">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="key" class="w-3.5 h-3.5 text-blue-800"></i>
+                        <span>Login Credentials</span>
+                    </h4>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">New User Name / ID</label>
+                        <input type="text" id="settings-userid" required minlength="3"
+                            class="w-full px-3 py-2 font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">New Password</label>
+                        <input type="text" id="settings-password" required minlength="4"
+                            class="w-full px-3 py-2 font-mono-num bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700 text-slate-900">
+                    </div>
+                    <button type="submit" class="btn-tactile w-full py-2.5 px-3 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-xl shadow-sm">
+                        Update Credentials
+                    </button>
+                </form>
+
+                <!-- JSON Backup & Restore -->
+                <div class="space-y-2.5 pb-5 border-b border-slate-200">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-3.5 h-3.5 text-blue-800"></i>
+                        <span>Data Backup & Restore</span>
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="downloadJSONBackup()"
+                            class="btn-tactile py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold rounded-xl flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-blue-800"></i>
+                            <span>Export Backup</span>
+                        </button>
+                        <label class="btn-tactile py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="upload" class="w-3.5 h-3.5 text-slate-700"></i>
+                            <span>Restore Backup</span>
+                            <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ledger Reset Controls -->
+                <div class="space-y-2">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-700">Reset Ledger</h4>
+                    <button type="button" onclick="promptClearLedger()"
+                        class="btn-tactile w-full py-2.5 px-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold rounded-xl">
+                        Clear All Entries
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4 no-print" onclick="backdropClose(event, 'confirm-modal')">
+        <div class="modal-panel bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-700 border border-red-100 flex items-center justify-center mb-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <h3 id="confirm-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+            <p id="confirm-message" class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">Are you sure you want to proceed?</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('confirm-modal')" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">
+                    Cancel
+                </button>
+                <button type="button" id="confirm-proceed-btn" class="btn-tactile px-4 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 rounded-xl shadow-sm">
+                    Delete Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. 5-SECOND ENTRY PROCESSING LOADER OVERLAY ==================== -->
+    <div id="entry-loader-overlay" class="modal-backdrop fixed inset-0 z-[60] bg-slate-900/60 flex items-center justify-center p-4 no-print">
+        <div class="modal-panel bg-white border border-slate-200 rounded-2xl max-w-xs w-full p-6 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto mb-4 relative">
+                <div class="w-8 h-8 rounded-full border-[3px] border-blue-900 border-t-transparent animate-spin"></div>
+            </div>
+            <h3 id="loader-status-title" class="text-sm font-bold text-slate-900">Processing Ledger Entry...</h3>
+            <p id="loader-amount-subtitle" class="text-xs font-mono-num font-semibold text-blue-800 mt-1">Verifying Voucher</p>
+
+            <!-- 5-Second Animated Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-4 border border-slate-200/70">
+                <div id="entry-loader-bar" class="h-full bg-gradient-to-r from-blue-900 to-emerald-600 rounded-full"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] font-mono-num text-slate-500 mt-2">
+                <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                    <i data-lucide="volume-2" class="w-3 h-3 animate-pulse"></i> Tone Active
+                </span>
+                <span id="loader-countdown-text" class="font-bold text-slate-800">5s</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top-Right Animated Toast Notification -->
+    <div id="status-toast" class="toast-container fixed top-20 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700/80 flex items-center gap-2.5 no-print">
+        <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+        </span>
+        <span id="status-toast-text">Action completed</span>
+    </div>
+
+    <script>
+        // --- Storage Keys ---
+        const KEY_TXNS = 'pb_fintech_txns_v3';
+        const KEY_CONFIG = 'pb_fintech_config_v3';
+        const KEY_AUTH_SESSION = 'pb_fintech_session_v3';
+        const KEY_CUSTOM_AUDIO = 'pb_fintech_custom_tone_v1';
+
+        // =========================================================================
+        // CUSTOM TONE FILE PATH (radhe.mp3 same folder mein honi chahiye)
+        // =========================================================================
+        const CUSTOM_TONE_URL = "radhe.mp3";
+
+        // --- State ---
+        let ledgerTransactions = [];
+        let appConfig = {
+            userId: 'priyanka',
+            password: '1234',
+            goalTarget: 50000,
+            nextTxnCounter: 1004,
+            soundEnabled: true,
+            tonePreset: CUSTOM_TONE_URL ? 'custom' : 'fintech',
+            toneMaxSeconds: 5,
+            customToneName: CUSTOM_TONE_URL || ''
+        };
+        let sortNewestFirst = true;
+        let activeReceiptText = '';
+        let sharedAudioCtx = null;
+        let activeAudioEl = null;
+        let toneAutoStopTimer = null;
+        let entryProcessingTimer = null;
+        let entryCountdownInterval = null;
+        let isProcessingEntry = false;
+        let prevKPI = { balance: 0, deposited: 0, withdrawn: 0 };
+        let lastCreatedEntryId = null;
+        let currentLoginStep = 1;
+        let verifiedUserInput = '';
+
+        // --- Formatters ---
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount || 0);
+        };
+
+        const formatDateDisplay = (dateStr) => {
+            if (!dateStr) return '';
+            const cleanDate = dateStr.slice(0, 10);
+            const parts = cleanDate.split('-');
+            if (parts.length !== 3) return dateStr;
+            const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        };
+
+        const getTodayDateISO = () => {
+            const now = new Date();
+            const offsetMs = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
+        };
+
+        // --- Animated Number Counter ---
+        function animateCounter(elementId, startVal, endVal, duration = 650) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            if (Math.abs(endVal - startVal) < 0.01) {
+                el.textContent = formatCurrency(endVal);
+                return;
+            }
+            const startTime = performance.now();
+            function tick(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const current = startVal + (endVal - startVal) * ease;
+                el.textContent = formatCurrency(current);
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = formatCurrency(endVal);
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // --- Initialization (Runs immediately without waiting for slow CDNs) ---
+        function initApp() {
+            loadPersistedData();
+            updateLoginHintUI();
+            updateNavbarSoundUI();
+            const today = getTodayDateISO();
+            document.getElementById('tx-datetime').value = today;
+            document.getElementById('modal-tx-datetime').value = today;
+            document.getElementById('print-date-stamp').textContent = formatDateDisplay(today);
+
+            let isAuth = false;
+            try {
+                isAuth = sessionStorage.getItem(KEY_AUTH_SESSION) === 'authenticated';
+            } catch (err) {}
+
+            if (isAuth) {
+                showMainDashboard();
+            } else {
+                showLoginScreen();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+
+        function loadPersistedData() {
+            try {
+                const rawCfg = localStorage.getItem(KEY_CONFIG);
+                if (rawCfg) {
+                    appConfig = { ...appConfig, ...JSON.parse(rawCfg) };
+                }
+                const rawTxns = localStorage.getItem(KEY_TXNS);
+                if (rawTxns) {
+                    ledgerTransactions = JSON.parse(rawTxns);
+                } else {
+                    ledgerTransactions = buildInitialSampleEntries();
+                    savePersistedData();
+                }
+            } catch (err) {
+                ledgerTransactions = buildInitialSampleEntries();
+            }
+        }
+
+        function savePersistedData() {
+            try {
+                localStorage.setItem(KEY_CONFIG, JSON.stringify(appConfig));
+                localStorage.setItem(KEY_TXNS, JSON.stringify(ledgerTransactions));
+            } catch (err) {
+                notify('Storage quota warning.');
+            }
+        }
+
+        function buildInitialSampleEntries() {
+            const daysAgoISO = (days) => {
+                const d = new Date(Date.now() - days * 86400000);
+                return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            };
+            return [
+                {
+                    id: '101',
+                    ref: 'TXN-1001',
+                    type: 'deposit',
+                    amount: 12000,
+                    datetime: daysAgoISO(42),
+                    mode: 'Cash',
+                    remarks: 'Opening savings deposit'
+                },
+                {
+                    id: '102',
+                    ref: 'TXN-1002',
+                    type: 'deposit',
+                    amount: 6500,
+                    datetime: daysAgoISO(19),
+                    mode: 'UPI',
+                    remarks: 'Monthly savings installment'
+                },
+                {
+                    id: '103',
+                    ref: 'TXN-1003',
+                    type: 'withdraw',
+                    amount: 2500,
+                    datetime: daysAgoISO(5),
+                    mode: 'Bank Transfer',
+                    remarks: 'Personal withdrawal'
+                }
+            ];
+        }
+
+        // --- 2-Step Authentication Flow ---
+        function updateLoginHintUI() {
+            const hintUser = document.getElementById('hint-userid');
+            const hintPass = document.getElementById('hint-pass');
+            if (hintUser) hintUser.textContent = appConfig.userId || 'priyanka';
+            if (hintPass) hintPass.textContent = appConfig.password || '1234';
+        }
+
+        function toggleHintDrawer() {
+            const drawer = document.getElementById('login-hint-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function fillCurrentStepHint() {
+            if (currentLoginStep === 1) {
+                const userEl = document.getElementById('login-userid');
+                if (userEl) {
+                    userEl.value = appConfig.userId || 'priyanka';
+                    userEl.focus();
+                }
+                document.getElementById('step1-error').classList.add('hidden');
+            } else {
+                const passEl = document.getElementById('login-password');
+                if (passEl) {
+                    passEl.value = appConfig.password || '1234';
+                    passEl.focus();
+                }
+                document.getElementById('step2-error').classList.add('hidden');
+            }
+        }
+
+        function toggleLoginPasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('login-eye-icon');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function triggerCardShake() {
+            const cardEl = document.getElementById('login-card');
+            if (!cardEl) return;
+            cardEl.classList.remove('animate-enter', 'animate-shake');
+            cardEl.style.opacity = '1';
+            void cardEl.offsetWidth;
+            cardEl.classList.add('animate-shake');
+        }
+
+        // STEP 1: Verify User Name first
+        function handleVerifyUsername(e) {
+            if (e) e.preventDefault();
+            const enteredUser = document.getElementById('login-userid').value.trim().toLowerCase();
+            const savedUser = String(appConfig.userId || 'priyanka').trim().toLowerCase();
+            const errEl = document.getElementById('step1-error');
+
+            if (!enteredUser) {
+                document.getElementById('step1-error-text').textContent = 'Kripya pehle User Name darj karein.';
+                errEl.classList.remove('hidden');
+                triggerCardShake();
+                return;
+            }
+
+            if (enteredUser === savedUser) {
+                errEl.classList.add('hidden');
+                verifiedUserInput = enteredUser;
+                currentLoginStep = 2;
+
+                // Update Step Indicator
+                document.getElementById('step-dot-1').className = 'w-2 h-2 rounded-full bg-emerald-500 transition-all duration-300';
+                document.getElementById('step-dot-2').className = 'w-2 h-2 rounded-full bg-blue-800 transition-all duration-300';
+                document.getElementById('step-counter-label').textContent = 'Step 2/2';
+                document.getElementById('verified-username-badge').textContent = document.getElementById('login-userid').value.trim();
+
+                // Animate Step 1 -> Step 2 transition
+                const step1El = document.getElementById('login-step-1');
+                const step2El = document.getElementById('login-step-2');
+                step1El.classList.add('hidden');
+                step2El.classList.remove('hidden', 'step-enter-next', 'step-enter-back');
+                void step2El.offsetWidth;
+                step2El.classList.add('step-enter-next');
+
+                const passInput = document.getElementById('login-password');
+                passInput.value = '';
+                setTimeout(() => passInput.focus(), 100);
+                if (window.lucide) lucide.createIcons();
+            } else {
+                document.getElementById('step1-error-text').textContent = `User Name "${document.getElementById('login-userid').value.trim()}" galat hai.`;
+                errEl.classList.remove('hidden');
+                triggerCardShake();
+            }
+        }
+
+        // Go Back to Step 1
+        function goBackToStep1() {
+            currentLoginStep = 1;
+            document.getElementById('step-dot-1').className = 'w-2 h-2 rounded-full bg-blue-800 transition-all duration-300';
+            document.getElementById('step-dot-2').className = 'w-2 h-2 rounded-full bg-slate-300 transition-all duration-300';
+            document.getElementById('step-counter-label').textContent = 'Step 1/2';
+            document.getElementById('step2-error').classList.add('hidden');
+
+            const step1El = document.getElementById('login-step-1');
+            const step2El = document.getElementById('login-step-2');
+            step2El.classList.add('hidden');
+            step1El.classList.remove('hidden', 'step-enter-next', 'step-enter-back');
+            void step1El.offsetWidth;
+            step1El.classList.add('step-enter-back');
+
+            setTimeout(() => document.getElementById('login-userid').focus(), 100);
+        }
+
+        // STEP 2: Verify Password and Login
+        function handleVerifyPassword(e) {
+            if (e) e.preventDefault();
+            const enteredPass = document.getElementById('login-password').value.trim();
+            const savedUser = String(appConfig.userId || 'priyanka').trim().toLowerCase();
+            const savedPass = String(appConfig.password || '1234').trim();
+            const errEl = document.getElementById('step2-error');
+
+            const isPasswordValid = (verifiedUserInput === savedUser && enteredPass === savedPass);
+
+            if (isPasswordValid) {
+                errEl.classList.add('hidden');
+                try {
+                    sessionStorage.setItem(KEY_AUTH_SESSION, 'authenticated');
+                } catch (err) {}
+                prevKPI = { balance: 0, deposited: 0, withdrawn: 0 };
+                showMainDashboard();
+            } else {
+                document.getElementById('step2-error-text').textContent = 'Galat Password. Dobara sahi password darj karein.';
+                errEl.classList.remove('hidden');
+                triggerCardShake();
+            }
+        }
+
+        function resetCredentialsToDefault() {
+            appConfig.userId = 'priyanka';
+            appConfig.password = '1234';
+            savePersistedData();
+            updateLoginHintUI();
+            goBackToStep1();
+            document.getElementById('login-userid').value = 'priyanka';
+            document.getElementById('step1-error').classList.add('hidden');
+            notify('Reset ho gaya: User Name "priyanka", Password "1234"');
+        }
+
+        function handleLogout() {
+            try {
+                sessionStorage.removeItem(KEY_AUTH_SESSION);
+            } catch (err) {}
+            const mainEl = document.getElementById('main-app');
+            mainEl.classList.add('screen-exit');
+            setTimeout(() => {
+                mainEl.classList.remove('screen-exit');
+                showLoginScreen();
+            }, 260);
+        }
+
+        function showLoginScreen() {
+            document.getElementById('main-app').classList.add('hidden');
+            const loginEl = document.getElementById('login-screen');
+            const cardEl = document.getElementById('login-card');
+            loginEl.classList.remove('hidden', 'screen-exit');
+            if (cardEl) {
+                cardEl.classList.remove('animate-shake');
+                cardEl.style.opacity = '1';
+            }
+            currentLoginStep = 1;
+            verifiedUserInput = '';
+            document.getElementById('login-step-1').classList.remove('hidden');
+            document.getElementById('login-step-2').classList.add('hidden');
+            document.getElementById('step1-error').classList.add('hidden');
+            document.getElementById('step2-error').classList.add('hidden');
+            document.getElementById('step-dot-1').className = 'w-2 h-2 rounded-full bg-blue-800 transition-all duration-300';
+            document.getElementById('step-dot-2').className = 'w-2 h-2 rounded-full bg-slate-300 transition-all duration-300';
+            document.getElementById('step-counter-label').textContent = 'Step 1/2';
+            document.getElementById('login-userid').value = '';
+            document.getElementById('login-password').value = '';
+            updateLoginHintUI();
+            if (window.lucide) lucide.createIcons();
+            setTimeout(() => document.getElementById('login-userid').focus(), 120);
+        }
+
+        function showMainDashboard() {
+            const loginEl = document.getElementById('login-screen');
+            const mainEl = document.getElementById('main-app');
+            if (!loginEl.classList.contains('hidden')) {
+                loginEl.classList.add('screen-exit');
+                setTimeout(() => {
+                    loginEl.classList.add('hidden');
+                    loginEl.classList.remove('screen-exit');
+                    mainEl.classList.remove('hidden');
+                    renderLedger(true);
+                    if (window.lucide) lucide.createIcons();
+                }, 280);
+            } else {
+                mainEl.classList.remove('hidden');
+                renderLedger(true);
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        // --- Ledger Calculations & Rendering ---
+        function getEnrichedLedger() {
+            const sortedAsc = [...ledgerTransactions].sort((a, b) => {
+                const cmp = a.datetime.localeCompare(b.datetime);
+                return cmp !== 0 ? cmp : String(a.id).localeCompare(String(b.id));
+            });
+
+            let runningBalance = 0;
+            let totalDeposits = 0;
+            let totalWithdrawals = 0;
+            let depositCount = 0;
+            let withdrawalCount = 0;
+
+            const enriched = sortedAsc.map((item) => {
+                const amt = Number(item.amount) || 0;
+                if (item.type === 'deposit') {
+                    runningBalance += amt;
+                    totalDeposits += amt;
+                    depositCount++;
+                } else {
+                    runningBalance -= amt;
+                    totalWithdrawals += amt;
+                    withdrawalCount++;
+                }
+                return { ...item, runningBalance };
+            });
+
+            return {
+                enriched,
+                availableBalance: runningBalance,
+                totalDeposits,
+                totalWithdrawals,
+                depositCount,
+                withdrawalCount
+            };
+        }
+
+        function renderLedger(animateCounters = true) {
+            const {
+                enriched,
+                availableBalance,
+                totalDeposits,
+                totalWithdrawals,
+                depositCount,
+                withdrawalCount
+            } = getEnrichedLedger();
+
+            if (animateCounters) {
+                animateCounter('kpi-balance', prevKPI.balance, availableBalance);
+                animateCounter('kpi-deposited', prevKPI.deposited, totalDeposits);
+                animateCounter('kpi-withdrawn', prevKPI.withdrawn, totalWithdrawals);
+                prevKPI = { balance: availableBalance, deposited: totalDeposits, withdrawn: totalWithdrawals };
+            } else {
+                document.getElementById('kpi-balance').textContent = formatCurrency(availableBalance);
+                document.getElementById('kpi-deposited').textContent = formatCurrency(totalDeposits);
+                document.getElementById('kpi-withdrawn').textContent = formatCurrency(totalWithdrawals);
+            }
+
+            document.getElementById('kpi-dep-count').textContent = depositCount;
+            document.getElementById('kpi-wit-count').textContent = withdrawalCount;
+
+            if (enriched.length > 0) {
+                const last = enriched[enriched.length - 1];
+                document.getElementById('kpi-last-tx').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Last activity: ${formatDateDisplay(last.datetime)}</span>`;
+            } else {
+                document.getElementById('kpi-last-tx').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>No transactions recorded</span>`;
+            }
+
+            document.getElementById('next-ref-badge').textContent = `TXN-${appConfig.nextTxnCounter}`;
+
+            const target = Number(appConfig.goalTarget) || 50000;
+            const pct = target > 0 ? Math.min(100, Math.max(0, (availableBalance / target) * 100)) : 0;
+            const remaining = Math.max(0, target - availableBalance);
+
+            document.getElementById('goal-target-label').textContent = formatCurrency(target).replace('.00', '');
+            document.getElementById('goal-remaining-text').textContent = remaining === 0
+                ? 'Target Achieved'
+                : formatCurrency(remaining).replace('.00', '');
+            document.getElementById('goal-pct-badge').textContent = `${pct.toFixed(1)}%`;
+            document.getElementById('goal-bar-fill').style.width = `${pct}%`;
+
+            const query = document.getElementById('filter-search').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('filter-type').value;
+
+            let displayList = sortNewestFirst ? [...enriched].reverse() : [...enriched];
+            displayList = displayList.filter((tx) => {
+                if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
+                if (query) {
+                    const matchRemark = (tx.remarks || '').toLowerCase().includes(query);
+                    const matchRef = (tx.ref || '').toLowerCase().includes(query);
+                    const matchMode = (tx.mode || '').toLowerCase().includes(query);
+                    if (!matchRemark && !matchRef && !matchMode) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('ledger-showing-count').textContent = `${displayList.length} ${displayList.length === 1 ? 'entry' : 'entries'}`;
+
+            const tbody = document.getElementById('ledger-tbody');
+            const emptyBox = document.getElementById('ledger-empty');
+
+            if (displayList.length === 0) {
+                tbody.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            tbody.innerHTML = displayList.map((tx, idx) => {
+                const isCredit = tx.type === 'deposit';
+                const staggerDelay = Math.min(idx * 35, 350);
+                const isNewlyAdded = tx.id === lastCreatedEntryId;
+                return `
+                    <tr class="ledger-row ${isNewlyAdded ? 'ledger-row-new' : ''}" style="animation-delay: ${staggerDelay}ms">
+                        <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                            <span class="font-mono-num text-xs font-bold text-slate-900">${escapeHtml(tx.ref)}</span>
+                            <div class="font-mono-num text-[11px] text-slate-500 mt-0.5">${formatDateDisplay(tx.datetime)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-medium text-slate-900">${escapeHtml(tx.remarks || (isCredit ? 'Savings Deposit' : 'Cash Withdrawal'))}</div>
+                            <div class="inline-flex items-center gap-1.5 mt-1">
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(tx.mode)}</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap align-top font-mono-num font-bold ${isCredit ? 'text-emerald-700' : 'text-red-700'}">
+                            ${isCredit ? '+' : '-'}${formatCurrency(tx.amount)}
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap align-top font-mono-num font-bold text-slate-900">
+                            ${formatCurrency(tx.runningBalance)}
+                        </td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap align-top no-print">
+                            <div class="row-actions inline-flex items-center gap-1.5">
+                                <button type="button" onclick="openReceiptModal('${tx.id}')"
+                                    class="btn-tactile px-2.5 py-1 text-[11px] font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 rounded-lg">
+                                    View Receipt
+                                </button>
+                                <button type="button" onclick="promptDeleteEntry('${tx.id}')"
+                                    class="px-2 py-1 text-[11px] font-semibold text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition" title="Delete Entry">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            if (lastCreatedEntryId) {
+                setTimeout(() => { lastCreatedEntryId = null; }, 1900);
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleDateSort() {
+            sortNewestFirst = !sortNewestFirst;
+            document.getElementById('sort-order-label').textContent = sortNewestFirst ? 'Newest First' : 'Oldest First';
+            renderLedger(false);
+        }
+
+        // --- Transaction Entry Forms (Inline & Modal) ---
+        function switchTxType(type) {
+            document.getElementById('tx-type').value = type;
+            document.getElementById('form-error-msg').classList.add('hidden');
+            document.getElementById('inline-segmented-track').setAttribute('data-active', type);
+
+            const tabDep = document.getElementById('tab-deposit');
+            const tabWit = document.getElementById('tab-withdraw');
+            const btn = document.getElementById('tx-submit-btn');
+            const label = document.getElementById('tx-submit-label');
+
+            if (type === 'deposit') {
+                tabDep.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-emerald-700';
+                tabWit.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900';
+                btn.className = 'btn-tactile w-full py-2.5 px-4 bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2';
+                label.textContent = 'Post Deposit Entry';
+            } else {
+                tabWit.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-red-700';
+                tabDep.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900';
+                btn.className = 'btn-tactile w-full py-2.5 px-4 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2';
+                label.textContent = 'Post Withdrawal Entry';
+            }
+        }
+
+        function switchModalTxType(type) {
+            document.getElementById('modal-tx-type').value = type;
+            document.getElementById('modal-form-error').classList.add('hidden');
+            document.getElementById('modal-segmented-track').setAttribute('data-active', type);
+
+            const tabDep = document.getElementById('modal-tab-deposit');
+            const tabWit = document.getElementById('modal-tab-withdraw');
+            const btn = document.getElementById('modal-submit-btn');
+
+            if (type === 'deposit') {
+                tabDep.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-emerald-700';
+                tabWit.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900';
+                btn.className = 'btn-tactile px-5 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-xl shadow-sm';
+            } else {
+                tabWit.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-bold transition-colors duration-200 text-red-700';
+                tabDep.className = 'relative z-10 py-2 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 text-slate-600 hover:text-slate-900';
+                btn.className = 'btn-tactile px-5 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 rounded-xl shadow-sm';
+            }
+        }
+
+        function openRecordModal(defaultType = 'deposit') {
+            switchModalTxType(defaultType);
+            document.getElementById('modal-tx-amount').value = '';
+            document.getElementById('modal-tx-remarks').value = '';
+            document.getElementById('modal-tx-datetime').value = getTodayDateISO();
+            openModal('record-modal');
+            setTimeout(() => document.getElementById('modal-tx-amount').focus(), 120);
+        }
+
+        function incrementAmount(fieldId, delta) {
+            const field = document.getElementById(fieldId);
+            const current = parseFloat(field.value) || 0;
+            field.value = current + delta;
+        }
+
+        function handleRecordTransaction(e, source) {
+            e.preventDefault();
+            if (isProcessingEntry) return;
+
+            const isModal = source === 'modal';
+            const type = document.getElementById(isModal ? 'modal-tx-type' : 'tx-type').value;
+            const amount = parseFloat(document.getElementById(isModal ? 'modal-tx-amount' : 'tx-amount').value);
+            const datetime = document.getElementById(isModal ? 'modal-tx-datetime' : 'tx-datetime').value;
+            const mode = document.getElementById(isModal ? 'modal-tx-mode' : 'tx-mode').value;
+            const remarks = document.getElementById(isModal ? 'modal-tx-remarks' : 'tx-remarks').value.trim();
+            const errEl = document.getElementById(isModal ? 'modal-form-error' : 'form-error-msg');
+
+            if (!amount || amount <= 0) {
+                errEl.textContent = 'Please enter a valid positive amount.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (type === 'withdraw') {
+                const { availableBalance } = getEnrichedLedger();
+                if (amount > availableBalance) {
+                    errEl.textContent = `Insufficient balance. Available balance is ${formatCurrency(availableBalance)}.`;
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            errEl.classList.add('hidden');
+            isProcessingEntry = true;
+
+            if (isModal) {
+                closeModal('record-modal');
+            }
+
+            // Show 5-Second Loader Overlay & Start Tone (radhe.mp3) Immediately
+            const overlay = document.getElementById('entry-loader-overlay');
+            const bar = document.getElementById('entry-loader-bar');
+            const countdownEl = document.getElementById('loader-countdown-text');
+            document.getElementById('loader-status-title').textContent =
+                type === 'deposit' ? 'Recording Deposit Entry...' : 'Recording Withdrawal Entry...';
+            document.getElementById('loader-amount-subtitle').textContent =
+                `${type === 'deposit' ? '+' : '-'}${formatCurrency(amount)} • ${mode}`;
+
+            bar.classList.remove('animate-loader-5s');
+            void bar.offsetWidth;
+            bar.classList.add('animate-loader-5s');
+
+            let secondsLeft = 5;
+            countdownEl.textContent = `${secondsLeft}s`;
+            overlay.classList.add('is-open');
+            if (window.lucide) lucide.createIcons();
+
+            // Play the tone configured in code (CUSTOM_TONE_URL = "radhe.mp3") for exact 5 seconds
+            playEntryConfirmationTone(type, false, 5);
+
+            clearInterval(entryCountdownInterval);
+            entryCountdownInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    countdownEl.textContent = `${secondsLeft}s`;
+                } else {
+                    countdownEl.textContent = 'Done';
+                    clearInterval(entryCountdownInterval);
+                }
+            }, 1000);
+
+            clearTimeout(entryProcessingTimer);
+            entryProcessingTimer = setTimeout(() => {
+                clearInterval(entryCountdownInterval);
+                stopActiveTone(false);
+                overlay.classList.remove('is-open');
+
+                const newEntry = {
+                    id: String(Date.now()),
+                    ref: `TXN-${appConfig.nextTxnCounter}`,
+                    type,
+                    amount,
+                    datetime,
+                    mode,
+                    remarks: remarks || (type === 'deposit' ? 'Savings Deposit' : 'Withdrawal')
+                };
+
+                ledgerTransactions.push(newEntry);
+                appConfig.nextTxnCounter++;
+                lastCreatedEntryId = newEntry.id;
+                savePersistedData();
+                renderLedger(true);
+
+                // Pulse KPI balance card
+                const balCard = document.getElementById('kpi-card-balance');
+                if (balCard) {
+                    balCard.classList.remove('kpi-pulse-credit', 'kpi-pulse-debit');
+                    void balCard.offsetWidth;
+                    balCard.classList.add(type === 'deposit' ? 'kpi-pulse-credit' : 'kpi-pulse-debit');
+                }
+
+                if (!isModal) {
+                    document.getElementById('tx-amount').value = '';
+                    document.getElementById('tx-remarks').value = '';
+                }
+
+                isProcessingEntry = false;
+                notify(`${newEntry.ref} posted (${type === 'deposit' ? '+' : '-'}${formatCurrency(amount)}).`);
+            }, 5000);
+        }
+
+        // --- Audio & Ringtone Engine ---
+        function getAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new AudioCtx();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume();
+            }
+            return sharedAudioCtx;
+        }
+
+        function stopActiveTone(showToast = false) {
+            if (toneAutoStopTimer) {
+                clearTimeout(toneAutoStopTimer);
+                toneAutoStopTimer = null;
+            }
+            if (activeAudioEl) {
+                try {
+                    activeAudioEl.pause();
+                    activeAudioEl.currentTime = 0;
+                } catch (e) {}
+                activeAudioEl = null;
+            }
+            const stopBtn = document.getElementById('navbar-stop-ring-btn');
+            if (stopBtn) stopBtn.classList.add('hidden');
+            if (showToast) {
+                notify('Ringtone stopped.');
+            }
+        }
+
+        function playCustomEntryTone(txType = 'deposit', overrideSeconds = null) {
+            const storedCustomData = localStorage.getItem(KEY_CUSTOM_AUDIO) || CUSTOM_TONE_URL;
+            if (!storedCustomData) {
+                return false;
+            }
+            try {
+                stopActiveTone(false);
+
+                const audioEl = new Audio(storedCustomData);
+                audioEl.volume = 0.85;
+                activeAudioEl = audioEl;
+
+                const stopBtn = document.getElementById('navbar-stop-ring-btn');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+
+                audioEl.onended = function () {
+                    stopActiveTone(false);
+                };
+
+                audioEl.play().catch(err => {
+                    stopActiveTone(false);
+                    console.warn('Audio file not found or blocked, falling back to chime:', err);
+                    playSynthesizedChime(txType, 'fintech');
+                });
+
+                const maxSec = overrideSeconds !== null ? Number(overrideSeconds) : Number(appConfig.toneMaxSeconds);
+                if (maxSec > 0) {
+                    toneAutoStopTimer = setTimeout(() => {
+                        stopActiveTone(false);
+                    }, maxSec * 1000);
+                }
+
+                return true;
+            } catch (err) {
+                stopActiveTone(false);
+                return false;
+            }
+        }
+
+        function playSynthesizedChime(txType, preset) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            if (preset === 'coin') {
+                const freqs = txType === 'deposit' ? [987.77, 1318.51] : [659.25, 523.25];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const start = now + idx * 0.085;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.24, start + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.38);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.4);
+                });
+            } else if (preset === 'bell') {
+                const baseFreq = txType === 'deposit' ? 880 : 587.33;
+                [1, 2].forEach((harmonic, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(baseFreq * harmonic, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.22 : 0.07, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.68);
+                });
+            } else {
+                const notes = txType === 'deposit' ? [587.33, 880.0] : [523.25, 440.0];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    const start = now + idx * 0.11;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.36);
+                });
+            }
+        }
+
+        function playEntryConfirmationTone(txType = 'deposit', forcePreview = false, overrideSeconds = null) {
+            stopActiveTone(false);
+            if (!forcePreview && !appConfig.soundEnabled) return;
+
+            const preset = appConfig.tonePreset || (CUSTOM_TONE_URL ? 'custom' : 'fintech');
+            if (preset === 'custom' || CUSTOM_TONE_URL) {
+                const played = playCustomEntryTone(txType, overrideSeconds);
+                if (played) return;
+            }
+            playSynthesizedChime(txType, preset);
+        }
+
+        function updateNavbarSoundUI() {
+            const icon = document.getElementById('navbar-sound-icon');
+            const btn = document.getElementById('navbar-sound-btn');
+            if (!icon || !btn) return;
+            if (appConfig.soundEnabled) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                icon.className = 'w-4 h-4 text-blue-800';
+                btn.title = 'Entry Confirmation Tone: ON (Click to Mute)';
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+                icon.className = 'w-4 h-4 text-slate-400';
+                btn.title = 'Entry Confirmation Tone: MUTED (Click to Unmute)';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleQuickSound() {
+            appConfig.soundEnabled = !appConfig.soundEnabled;
+            savePersistedData();
+            updateNavbarSoundUI();
+            if (appConfig.soundEnabled) {
+                playEntryConfirmationTone('deposit', true);
+                notify('Entry confirmation tone enabled.');
+            } else {
+                stopActiveTone(false);
+                notify('Entry confirmation tone muted.');
+            }
+        }
+
+        function syncAudioSettingsUI() {
+            const toggleEl = document.getElementById('settings-sound-enabled');
+            const labelEl = document.getElementById('settings-sound-status-label');
+            const presetEl = document.getElementById('settings-tone-preset');
+            const durationEl = document.getElementById('settings-tone-duration');
+            const badgeEl = document.getElementById('custom-tone-badge');
+            const clearBtn = document.getElementById('clear-custom-tone-btn');
+
+            if (toggleEl) toggleEl.checked = !!appConfig.soundEnabled;
+            if (labelEl) labelEl.textContent = appConfig.soundEnabled ? 'On' : 'Off';
+            if (presetEl) presetEl.value = appConfig.tonePreset || 'fintech';
+            if (durationEl) durationEl.value = String(appConfig.toneMaxSeconds !== undefined ? appConfig.toneMaxSeconds : 3);
+
+            const hasCustom = !!(localStorage.getItem(KEY_CUSTOM_AUDIO) || CUSTOM_TONE_URL);
+            if (badgeEl) {
+                badgeEl.textContent = hasCustom ? (appConfig.customToneName || CUSTOM_TONE_URL || 'Custom Audio Ready') : 'Empty Slot';
+                badgeEl.className = hasCustom
+                    ? 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold'
+                    : 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-slate-200/80 text-slate-600';
+            }
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !localStorage.getItem(KEY_CUSTOM_AUDIO));
+            }
+        }
+
+        function handleSoundToggleChange() {
+            const isChecked = document.getElementById('settings-sound-enabled').checked;
+            appConfig.soundEnabled = isChecked;
+            savePersistedData();
+            updateNavbarSoundUI();
+            syncAudioSettingsUI();
+            if (isChecked) {
+                playEntryConfirmationTone('deposit', true);
+            } else {
+                stopActiveTone(false);
+            }
+        }
+
+        function handleTonePresetChange() {
+            appConfig.tonePreset = document.getElementById('settings-tone-preset').value;
+            savePersistedData();
+            playEntryConfirmationTone('deposit', true);
+        }
+
+        function handleToneDurationChange() {
+            appConfig.toneMaxSeconds = Number(document.getElementById('settings-tone-duration').value);
+            savePersistedData();
+            playEntryConfirmationTone('deposit', true);
+            const sec = appConfig.toneMaxSeconds;
+            notify(sec > 0 ? `Ringtone auto-stop set to ${sec} seconds.` : 'Ringtone set to play full audio.');
+        }
+
+        function testSelectedTone() {
+            playEntryConfirmationTone('deposit', true);
+        }
+
+        function handleCustomToneUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 2.5 * 1024 * 1024) {
+                notify('Audio file too large. Please select a file under 2.5 MB.');
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    localStorage.setItem(KEY_CUSTOM_AUDIO, ev.target.result);
+                    appConfig.customToneName = file.name.slice(0, 24);
+                    appConfig.tonePreset = 'custom';
+                    appConfig.soundEnabled = true;
+                    savePersistedData();
+                    updateNavbarSoundUI();
+                    syncAudioSettingsUI();
+                    playEntryConfirmationTone('deposit', true);
+                    notify(`Ringtone "${file.name}" lag gayi! Auto-stop timer active.`);
+                } catch (err) {
+                    notify('Browser storage full. Try a smaller audio clip.');
+                }
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function clearCustomTone() {
+            localStorage.removeItem(KEY_CUSTOM_AUDIO);
+            appConfig.customToneName = CUSTOM_TONE_URL || '';
+            appConfig.tonePreset = CUSTOM_TONE_URL ? 'custom' : 'fintech';
+            savePersistedData();
+            syncAudioSettingsUI();
+            notify(CUSTOM_TONE_URL ? `Reverted to ${CUSTOM_TONE_URL}` : 'Custom audio removed.');
+        }
+
+        function promptDeleteEntry(id) {
+            const target = ledgerTransactions.find(t => t.id === id);
+            if (!target) return;
+            openConfirmDialog(
+                `Delete ${target.ref}?`,
+                `Are you sure you want to remove this ${target.type} entry of ${formatCurrency(target.amount)}? Running balances will recalculate automatically.`,
+                () => {
+                    ledgerTransactions = ledgerTransactions.filter(t => t.id !== id);
+                    savePersistedData();
+                    renderLedger(true);
+                    notify(`${target.ref} removed from ledger.`);
+                }
+            );
+        }
+
+        // --- Savings Target Inline Editing ---
+        function toggleInlineGoalEdit(isEditing) {
+            const viewEl = document.getElementById('goal-view-mode');
+            const editEl = document.getElementById('goal-edit-mode');
+            if (isEditing) {
+                document.getElementById('goal-inline-input').value = appConfig.goalTarget;
+                viewEl.classList.add('hidden');
+                editEl.classList.remove('hidden');
+                editEl.classList.add('flex');
+                document.getElementById('goal-inline-input').focus();
+            } else {
+                editEl.classList.add('hidden');
+                editEl.classList.remove('flex');
+                viewEl.classList.remove('hidden');
+            }
+        }
+
+        function saveInlineGoal() {
+            const val = parseFloat(document.getElementById('goal-inline-input').value);
+            if (val && val >= 100) {
+                appConfig.goalTarget = val;
+                savePersistedData();
+                renderLedger(false);
+                notify('Savings target milestone updated.');
+            }
+            toggleInlineGoalEdit(false);
+        }
+
+        // --- Official Receipt Modal & Sharing ---
+        function openReceiptModal(id) {
+            const { enriched } = getEnrichedLedger();
+            const entry = enriched.find(t => t.id === id);
+            if (!entry) return;
+
+            const isCredit = entry.type === 'deposit';
+            const badge = document.getElementById('rcpt-badge');
+            badge.textContent = isCredit ? 'DEPOSIT (CR)' : 'WITHDRAWAL (DR)';
+            badge.className = isCredit
+                ? 'inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200'
+                : 'inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200';
+
+            document.getElementById('rcpt-ref').textContent = entry.ref;
+            document.getElementById('rcpt-date').textContent = formatDateDisplay(entry.datetime);
+            document.getElementById('rcpt-mode').textContent = entry.mode;
+            document.getElementById('rcpt-remarks').textContent = entry.remarks || '—';
+
+            const amtEl = document.getElementById('rcpt-amount');
+            amtEl.textContent = `${isCredit ? '+' : '-'}${formatCurrency(entry.amount)}`;
+            amtEl.className = `text-lg font-bold font-mono-num ${isCredit ? 'text-emerald-700' : 'text-red-700'}`;
+
+            document.getElementById('rcpt-balance').textContent = formatCurrency(entry.runningBalance);
+
+            activeReceiptText = [
+                `*SHIVAM ONLINE SERVICES*`,
+                `Official Savings & Deposit Receipt`,
+                `----------------------------------`,
+                `Account Holder: *Priyanka Bairwa*`,
+                `Account No: PB-2026-0841`,
+                `Voucher ID: *${entry.ref}*`,
+                `Date: ${formatDateDisplay(entry.datetime)}`,
+                `Transaction: *${isCredit ? 'JAMA / DEPOSIT (+)' : 'NIKASI / WITHDRAWAL (-)'}*`,
+                `Mode: ${entry.mode}`,
+                `Note: ${entry.remarks || '-'}`,
+                `Amount: *${isCredit ? '+' : '-'}${formatCurrency(entry.amount)}*`,
+                `Kul Available Balance: *${formatCurrency(entry.runningBalance)}*`,
+                `----------------------------------`,
+                `_Verified Digital Passbook Entry_`
+            ].join('\n');
+
+            document.getElementById('rcpt-whatsapp-btn').href = `https://wa.me/?text=${encodeURIComponent(activeReceiptText)}`;
+            openModal('receipt-modal');
+        }
+
+        function copyReceiptText() {
+            if (!activeReceiptText) return;
+            const temp = document.createElement('textarea');
+            temp.value = activeReceiptText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            notify('Receipt slip copied to clipboard.');
+        }
+
+        function printSingleReceipt() {
+            const slipHtml = document.getElementById('receipt-slip-content').innerHTML;
+            const printWin = window.open('', '_blank', 'width=460,height=620');
+            if (!printWin) {
+                window.print();
+                return;
+            }
+            printWin.document.write(`
+                <html>
+                <head>
+                    <title>Receipt - Priyanka Bairwa</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; font-size: 13px; }
+                        .header { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <strong>SHIVAM ONLINE SERVICES</strong><br/>
+                        <small>Certified Savings & Deposit Receipt</small>
+                    </div>
+                    ${slipHtml}
+                    <script>window.onload = function() { window.print(); window.close(); }<\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+        }
+
+        // --- Settings, Credentials, CSV & JSON Backup ---
+        function openSettingsModal() {
+            document.getElementById('settings-userid').value = appConfig.userId;
+            document.getElementById('settings-password').value = appConfig.password;
+            syncAudioSettingsUI();
+            openModal('settings-modal');
+        }
+
+        function handleUpdateCredentials(e) {
+            e.preventDefault();
+            const newId = document.getElementById('settings-userid').value.trim();
+            const newPass = document.getElementById('settings-password').value.trim();
+            if (newId.length < 3 || newPass.length < 4) {
+                notify('User Name (min 3 chars) and Password (min 4 chars) required.');
+                return;
+            }
+            appConfig.userId = newId;
+            appConfig.password = newPass;
+            savePersistedData();
+            updateLoginHintUI();
+            closeModal('settings-modal');
+            notify('Security credentials updated successfully.');
+        }
+
+        function exportCSV() {
+            const { enriched } = getEnrichedLedger();
+            if (enriched.length === 0) {
+                notify('No transactions available to export.');
+                return;
+            }
+            const headers = ['Voucher_ID', 'Date', 'Type', 'Mode', 'Note', 'Deposit_Cr_INR', 'Withdrawal_Dr_INR', 'Running_Balance_INR'];
+            const rows = enriched.map(tx => [
+                tx.ref,
+                `"${formatDateDisplay(tx.datetime)}"`,
+                tx.type.toUpperCase(),
+                `"${tx.mode}"`,
+                `"${(tx.remarks || '').replace(/"/g, '""')}"`,
+                tx.type === 'deposit' ? tx.amount : 0,
+                tx.type === 'withdraw' ? tx.amount : 0,
+                tx.runningBalance
+            ].join(','));
+
+            const csvData = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const a = document.createElement('a');
+            a.href = encodeURI(csvData);
+            a.download = `Priyanka_Bairwa_Ledger_${getTodayDateISO()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            notify('CSV statement exported.');
+        }
+
+        function downloadJSONBackup() {
+            const payload = {
+                accountHolder: 'Priyanka Bairwa',
+                accountNumber: 'PB-2026-0841',
+                custodian: 'Shivam Online Services',
+                exportedAt: new Date().toISOString(),
+                config: appConfig,
+                transactions: ledgerTransactions
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Priyanka_Bairwa_Backup_${getTodayDateISO()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            notify('JSON backup file downloaded.');
+        }
+
+        function restoreJSONBackup(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.transactions)) {
+                        ledgerTransactions = data.transactions;
+                        if (data.config) {
+                            appConfig = { ...appConfig, ...data.config };
+                        }
+                        savePersistedData();
+                        renderLedger(true);
+                        closeModal('settings-modal');
+                        notify('Ledger restored from backup.');
+                    } else {
+                        notify('Invalid JSON backup structure.');
+                    }
+                } catch (err) {
+                    notify('Error reading backup file.');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function resetToSampleEntries() {
+            ledgerTransactions = buildInitialSampleEntries();
+            appConfig.nextTxnCounter = 1004;
+            savePersistedData();
+            renderLedger(true);
+            closeModal('settings-modal');
+            notify('Sample ledger entries restored.');
+        }
+
+        function promptClearLedger() {
+            closeModal('settings-modal');
+            openConfirmDialog(
+                'Clear All Ledger Entries?',
+                'This will permanently remove all deposit and withdrawal records for Priyanka Bairwa. Export a JSON backup first if needed.',
+                () => {
+                    ledgerTransactions = [];
+                    appConfig.nextTxnCounter = 1001;
+                    savePersistedData();
+                    renderLedger(true);
+                    notify('All ledger entries cleared.');
+                }
+            );
+        }
+
+        // --- Smooth Modal & Toast Helpers ---
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('is-open');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('is-open');
+        }
+
+        function backdropClose(e, id) {
+            if (e.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function openConfirmDialog(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const btn = document.getElementById('confirm-proceed-btn');
+            btn.onclick = () => {
+                closeModal('confirm-modal');
+                onConfirm();
+            };
+            openModal('confirm-modal');
+        }
+
+        let notifyTimer;
+        function notify(msg) {
+            const toast = document.getElementById('status-toast');
+            document.getElementById('status-toast-text').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(notifyTimer);
+            notifyTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
